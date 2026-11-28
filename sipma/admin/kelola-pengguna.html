@@ -1,0 +1,361 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Pengguna | SIPMA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+
+<body>
+
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+  <symbol id="i-cap" viewBox="0 0 24 24">
+    <path d="m2 9 10-5 10 5-10 5z"/>
+    <path d="M6 11.5V16c0 3 12 3 12 0v-4.5M22 9v6"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24">
+    <path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2z"/>
+    <path d="M12 6v14"/>
+  </symbol>
+  <symbol id="i-clipboard-check" viewBox="0 0 24 24">
+    <rect x="5" y="4" width="14" height="17" rx="2"/>
+    <path d="M9 4V3h6v1M9 13l2 2 4-4"/>
+  </symbol>
+  <symbol id="i-clipboard-list" viewBox="0 0 24 24">
+    <rect x="5" y="4" width="14" height="17" rx="2"/>
+    <path d="M9 4V3h6v1M9 11h6M9 15h6"/>
+  </symbol>
+  <symbol id="i-log-out" viewBox="0 0 24 24">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24">
+    <path d="M4 6h16M4 12h16M4 18h16"/>
+  </symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24">
+    <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24">
+    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="m20 20-3.5-3.5"/>
+  </symbol>
+  <symbol id="i-user-circle" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <circle cx="12" cy="10" r="3.5"/>
+    <path d="M5.5 19c1.5-3 4-4 6.5-4s5 1 6.5 4"/>
+  </symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24">
+    <path d="m15 6-6 6 6 6"/>
+  </symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24">
+    <path d="m9 6 6 6-6 6"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6 6 18"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+<div class="app" data-app>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="beranda.html">
+      <span class="brand__logo">
+        <svg class="icon"><use href="#i-cap"/></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">SIPMA</span>
+        <span class="brand__sub">Sistem Informasi Pemantauan Akademik</span>
+      </span>
+    </a>
+
+    <nav class="sidebar__nav">
+      <ul class="sidebar__list">
+
+        <li>
+          <a class="sidebar__link" href="beranda.html">
+            <svg class="icon"><use href="#i-home"/></svg>
+            <span>Beranda</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="sidebar__link sidebar__link--active"
+             href="kelola-pengguna.html" aria-current="page">
+            <svg class="icon"><use href="#i-user"/></svg>
+            <span>Kelola Pengguna</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="sidebar__link" href="data-akademik.html">
+            <svg class="icon"><use href="#i-book"/></svg>
+            <span>Data Akademik</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="sidebar__link" href="verifikasi-klasifikasi.html">
+            <svg class="icon"><use href="#i-clipboard-check"/></svg>
+            <span>Proses Klasifikasi dan Verifikasi Hasil</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="sidebar__link" href="rekapitulasi-risiko.html">
+            <svg class="icon"><use href="#i-clipboard-list"/></svg>
+            <span>Rekapitulasi Risiko</span>
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+
+    <a class="sidebar__link sidebar__logout" href="../index.html">
+      <svg class="icon"><use href="#i-log-out"/></svg>
+      <span>Keluar</span>
+    </a>
+
+  </aside>
+
+  <div class="app__backdrop" data-sidebar-toggle></div>
+
+  <div class="app__main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <button class="topbar__toggle" type="button"
+              data-sidebar-toggle aria-controls="sidebar"
+              aria-expanded="true">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+
+      <div class="topbar__user">
+        <span class="avatar">
+          <svg class="icon"><use href="#i-user-circle"/></svg>
+        </span>
+
+        <p class="topbar__identity">
+          <span class="topbar__name">Admin</span>
+          <span class="topbar__role">Program Studi Informatika</span>
+        </p>
+      </div>
+
+    </header>
+
+    <!-- KONTEN -->
+    <main class="content" id="konten">
+
+      <header class="page-header">
+        <h1 class="page-header__title">Kelola Pengguna</h1>
+        <p class="page-header__desc">
+          Kelola data pengguna sistem (Mahasiswa, Dosen PA, dan Admin)
+        </p>
+      </header>
+
+      <!-- SEARCH DAN FILTER -->
+      <form class="toolbar" id="filter-pengguna">
+
+        <label class="input-icon search">
+          <span class="sr-only">Pencarian</span>
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input class="input" type="search"
+                 id="cari-pengguna"
+                 placeholder="Cari nama, NPM, atau NIDN">
+        </label>
+
+        <label class="select-wrap">
+          <span class="sr-only">Filter peran</span>
+          <select class="select" id="filter-peran">
+            <option value="">Semua Peran</option>
+            <option value="mahasiswa">Mahasiswa</option>
+            <option value="dosen-pa">Dosen PA</option>
+            <option value="admin-prodi">Admin Prodi</option>
+          </select>
+        </label>
+
+        <label class="select-wrap">
+          <span class="sr-only">Filter status</span>
+          <select class="select" id="filter-status">
+            <option value="">Semua Status</option>
+            <option value="aktif">Aktif</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </label>
+
+      </form>
+
+      <!-- TABEL -->
+      <div class="table-wrap">
+
+        <table class="table" id="tabel-pengguna">
+
+          <caption class="sr-only">Daftar pengguna sistem</caption>
+
+          <thead>
+            <tr>
+              <th class="cell-center">No.</th>
+              <th>Nama</th>
+              <th>NPM/NIDN</th>
+              <th>Peran</th>
+              <th class="cell-center">Status</th>
+              <th class="cell-center">Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody id="tbody-pengguna"></tbody>
+
+        </table>
+
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="table-meta">
+        <p class="text-muted" id="info-pengguna">
+          Menampilkan 1-10 dari 100 data
+        </p>
+
+        <nav class="pagination" aria-label="Navigasi halaman tabel">
+          <ul class="pagination__list" id="pagination-pengguna"></ul>
+        </nav>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL EDIT -->
+<dialog class="modal" id="modal-edit-pengguna"
+        aria-labelledby="modal-edit-pengguna-judul"
+        data-toast="Data pengguna berhasil diperbarui">
+
+  <form class="modal__form" method="dialog">
+
+    <header class="modal__header">
+      <div>
+        <h2 class="modal__title" id="modal-edit-pengguna-judul">
+          Edit Pengguna
+        </h2>
+        <p class="modal__desc">Perbarui informasi pengguna SIPMA</p>
+      </div>
+
+      <button class="modal__close" type="submit"
+              value="cancel" formnovalidate>
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </header>
+
+    <div class="modal__body">
+
+      <div class="field">
+        <label class="field__label" for="edit-nama">Nama Lengkap</label>
+        <input class="input" id="edit-nama" type="text"
+               required data-bind="nama">
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="edit-nomor">NPM/NIDN</label>
+        <input class="input" id="edit-nomor" type="text"
+               readonly data-bind="nomor">
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="edit-peran">Peran</label>
+        <select class="select" id="edit-peran" data-bind="peran">
+          <option value="mahasiswa">Mahasiswa</option>
+          <option value="dosen-pa">Dosen PA</option>
+          <option value="admin-prodi">Admin Prodi</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="edit-status">Status</label>
+        <select class="select" id="edit-status" data-bind="status">
+          <option value="aktif">Aktif</option>
+          <option value="nonaktif">Nonaktif</option>
+        </select>
+      </div>
+
+    </div>
+
+    <footer class="modal__footer">
+      <button class="btn btn--secondary" type="submit" value="cancel">
+        Batal
+      </button>
+      <button class="btn" type="submit" value="ok">
+        Simpan Perubahan
+      </button>
+    </footer>
+
+  </form>
+</dialog>
+
+<!-- MODAL HAPUS -->
+<dialog class="modal modal--confirm" id="modal-hapus-pengguna"
+        aria-labelledby="modal-hapus-pengguna-judul"
+        data-toast="Pengguna berhasil dihapus">
+
+  <form class="modal__form" method="dialog">
+
+    <header class="modal__header">
+      <h2 class="modal__title" id="modal-hapus-pengguna-judul">
+        Hapus Pengguna?
+      </h2>
+
+      <button class="modal__close" type="submit"
+              value="cancel" formnovalidate>
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </header>
+
+    <div class="modal__body">
+      <span class="modal__alert-icon">
+        <svg class="icon icon--lg"><use href="#i-trash"/></svg>
+      </span>
+      <p><strong>Hapus Pengguna?</strong></p>
+      <p>Yakin ingin menghapus akun <strong data-bind="nama">pengguna</strong> ini?</p>
+    </div>
+
+    <footer class="modal__footer">
+      <button class="btn btn--secondary" type="submit" value="cancel">
+        Batal
+      </button>
+      <button class="btn" type="submit" value="ok">
+        Hapus
+      </button>
+    </footer>
+
+  </form>
+</dialog>
+
+<script src="../js/app.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/sesi.js"></script>
+<script src="../js/halaman/admin-kelola-pengguna.js"></script>
+
+
+</body>
+</html>

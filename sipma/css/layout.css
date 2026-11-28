@@ -1,0 +1,315 @@
+/* =====================================================================
+   layout.css — KERANGKA HALAMAN
+   Isi: (1) app shell: sidebar + topbar + konten  (2) grid konten
+        (3) responsif
+   Teknik: CSS Grid untuk kerangka utama, Flexbox untuk isi sidebar,
+           topbar, dan toolbar.
+   ===================================================================== */
+
+/* ---------- 1. APP SHELL ----------
+   Dua kolom: [sidebar tetap] [area utama fleksibel]                 */
+.app {
+  display: grid;
+  grid-template-columns: 305px minmax(0, 1fr);
+  width: 1440px;
+  min-height: 1024px;
+  margin: auto;
+}
+
+.app__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* mencegah tabel lebar melebarkan seluruh halaman */
+}
+
+.app__backdrop {
+  display: none;
+}
+
+/* Sidebar disembunyikan saat tombol hamburger ditekan (desktop) */
+.app--menu-toggled {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app--menu-toggled .sidebar {
+  display: none;
+}
+
+.app--menu-toggled .content {
+  margin-left: 106px;
+  margin-right: auto;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 1024px;
+  color: #fff;
+  background: var(--navy);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.brand__logo {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 4rem;
+  flex-shrink: 0;
+  color: #000;
+  background: #fff;
+  border-radius: var(--radius-sm);
+}
+
+.brand__logo .icon {
+  width: 12rem;
+  height: 4rem;
+  color: #000;
+  stroke: #000;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--lh-tight);
+}
+
+.brand__name {
+  font-size: 32px;               /* SIPMA */
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+}
+
+.brand__sub {
+  font-size: 20px;               /* Sistem Informasi / Dosen PA / Mahasiswa */
+  opacity: 0.85;
+}
+
+.sidebar__nav {
+  flex: 1;
+  padding: var(--space-4) var(--space-3);
+  overflow-y: auto;
+}
+
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s;
+}
+
+.sidebar__link .icon {
+  width: 50px;
+  height: 50px;
+}
+
+.sidebar__link:hover {
+  background: var(--navy-);
+}
+
+.sidebar__link--active,
+.sidebar__link--active:hover {
+  background: var(--blue);
+}
+
+.sidebar__logout {
+  margin: 0 var(--space-3) var(--space-4);
+}
+
+/* ---------- TOPBAR ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(- -space-4);
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar__toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.topbar__toggle:hover {
+  background: var(--surface-tint);
+}
+
+.topbar__toggle .icon {
+  width: 50px;
+  height: 50px;
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.topbar__identity {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--lh-tight);
+  text-align: left;
+}
+
+.topbar__name {
+  font-size: 20px;
+  font-weight: var(--fw-semibold);
+}
+
+.topbar__role {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- AREA KONTEN ---------- */
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  width: 100%;
+  max-width: 1135px; /* 1440 (lebar halaman) - 305 (sidebar) */
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.page-header__desc {
+  color: var(--muted);
+}
+
+/* ---------- 2. GRID KONTEN ---------- */
+/* Deretan kartu statistik: otomatis menyesuaikan lebar layar */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: var(--space-4);
+}
+
+/* Dua kolom sama lebar (turun jadi satu kolom di layar kecil) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Dua kolom dengan kolom pertama lebih lebar */
+.grid-wide-left {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Bilah alat di atas tabel: pencarian + filter */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ---------- 3. RESPONSIF ---------- */
+@media (width <= 56.25em) {
+  /* Tablet/HP: sidebar menjadi panel geser di atas konten */
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: min(var(--sidebar-w), 85vw);
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+  }
+
+  .app--menu-toggled .sidebar {
+    display: flex;
+    transform: none;
+  }
+
+  .app--menu-toggled .app__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: block;
+    background: rgb(15 42 71 / 50%);
+  }
+
+  .grid-2,
+  .grid-wide-left {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content {
+    padding: var(--space-4);
+  }
+
+  .topbar {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* ---------- LAYOUT HALAMAN DAFTAR AKUN ---------- */
+
+.auth-register {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--surface);
+}
+
+.auth-register .login__main {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  width: 100%;
+  padding: var(--space-5) var(--space-4);
+}
+
+.auth-register .login__card--register {
+  width: min(100%, 31rem);
+  min-height: auto;
+  padding: var(--space-6);
+  margin: auto;
+}

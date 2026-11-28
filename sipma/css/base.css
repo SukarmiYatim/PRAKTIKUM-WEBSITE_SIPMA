@@ -1,0 +1,227 @@
+
+/* =====================================================================
+   base.css — FONDASI
+   Isi: (1) design tokens  (2) reset  (3) tipografi  (4) utilitas dasar
+   File ini dimuat PERTAMA. Semua file CSS lain hanya memakai variabel
+   yang didefinisikan di sini, sehingga warna/ukuran konsisten di semua
+   halaman (Admin, Dosen PA, Mahasiswa).
+   ===================================================================== */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+  /* Font: Inter */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Skala ukuran font (pixel) */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.3;
+  --lh-base: 1.55;
+
+  /* Warna dasar */
+  --navy: #0f2a47;
+  --navy-hover: #1a3d63;
+  --blue: #1473e6;
+  --blue-primary: #2563eb;
+  --blue-primary-hover: #1d4fd8;
+  --bg-page: #eef4fd;
+  --surface: #ffffff;
+  --surface-tint: #e6eefb;
+  --ink: #0f172a;
+  --muted: #556176;
+  --line: #d3dcea;
+  --gray-btn: #b8bfc9;
+
+  /* Warna status risiko */
+  --risk-low: #22c55e;
+  --risk-low-soft: #dcfce7;
+  --risk-low-ink: #166534;
+  --risk-mid: #facc15;
+  --risk-mid-soft: #fef3c7;
+  --risk-mid-ink: #854d0e;
+  --risk-high: #ef4444;
+  --risk-high-soft: #fee2e2;
+  --risk-high-ink: #991b1b;
+
+  /* Spasi (pixel) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Bentuk & bayangan */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgb(15 42 71 / 8%), 0 2px 8px rgb(15 42 71 / 6%);
+
+  --sidebar-w: 240px;
+}
+
+/* ---------- 2. RESET ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-base);
+  color: var(--ink);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 3. TIPOGRAFI ---------- */
+h1,
+h2,
+h3 {
+  line-height: var(--lh-tight);
+  color: var(--ink);
+}
+
+h1 {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.16px;
+}
+
+h2 {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+h3 {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+}
+
+small,
+.text-muted {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+/* ---------- 4. UTILITAS DASAR ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -64px;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  color: #fff;
+  background: var(--blue-primary);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Sprite ikon SVG */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--lg {
+  width: 36px;
+  height: 36px;
+}
+
+.icon--xl {
+  width: 56px;
+  height: 56px;
+}
+
+[hidden] {
+  display: none !important;
+}

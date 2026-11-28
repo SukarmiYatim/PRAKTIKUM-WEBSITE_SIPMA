@@ -1,0 +1,2 @@
+# Berkas KHS tidak boleh dibuka langsung lewat URL; hanya lewat api/index.php?r=khs.unduh (dengan cek hak akses).
+Require all denied

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konfirmasi Reset Password | SIPMA</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .email-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .email-card { width: 100%; max-width: 520px; background: #fff; border: 1px solid #dbe4f0; border-radius: 14px;
+                  box-shadow: 0 8px 24px rgba(15, 42, 71, 0.10); overflow: hidden; }
+    .email-header { display: flex; align-items: center; gap: 14px; background: #0f2a47; color: #fff; padding: 18px 24px; }
+    .email-header p { margin: 0; font-size: 12px; line-height: 1.4; opacity: 0.9; }
+    .email-header strong { font-size: 18px; }
+    .email-brand-icon { width: 44px; height: 44px; flex: none; border-radius: 10px; background: #fff; color: #0f2a47;
+                        display: flex; align-items: center; justify-content: center; }
+    .email-brand-icon svg { width: 26px; height: 26px; }
+    .email-content { padding: 28px 28px 32px; color: #0f172a; font-size: 14px; line-height: 1.6; }
+    .email-content h2 { margin: 12px 0 14px; font-size: 20px; text-align: center; }
+    .email-content p { margin: 0 0 12px; }
+    .email-icon { width: 60px; height: 60px; margin: 0 auto; border-radius: 50%; background: #e6eefb; color: #2563eb;
+                  display: flex; align-items: center; justify-content: center; }
+    .email-icon svg { width: 30px; height: 30px; }
+    .email-card svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .email-recipient { font-size: 13px; color: #475569; }
+    .email-confirm-btn { margin: 18px 0; text-align: center; text-decoration: none; }
+    .email-security { background: #f1f5f9; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; }
+    .email-security p { margin: 4px 0 0; }
+    .email-warning { color: #b91c1c; font-size: 13px; }
+  </style>
+</head>
+<body class="auth-page">
+
+  <main class="email-container">
+
+    <section class="email-card">
+
+      <header class="email-header">
+        <div class="email-brand-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 9 12 4 22 9 12 14 2 9Z"/>
+            <path d="M6 11v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+
+        <div>
+          <strong>SIPMA</strong>
+          <p>Sistem Informasi Pemantauan Akademik</p>
+          <p>Klasifikasi Risiko Keterlambatan Studi</p>
+        </div>
+      </header>
+
+      <div class="email-content">
+
+        <div class="email-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m2 6 10 7 10-7"/>
+          </svg>
+        </div>
+
+        <h2>Konfirmasi Reset Password</h2>
+
+        <p>Halo,</p>
+
+        <p>
+          Kami menerima permintaan untuk mereset password akun Anda
+          di Sistem Pemantauan Akademik.
+        </p>
+
+        <p>
+          Untuk melanjutkan proses reset password,
+          silakan klik tombol di bawah ini.
+        </p>
+
+        <a href="index.html"
+            class="btn btn--block email-confirm-btn">
+           Ya, Reset Password Saya
+        </a>
+
+        <div class="email-security">
+          <strong>Demi keamanan akun Anda</strong>
+          <p>
+            Tautan ini hanya berlaku selama 30 menit
+            dan hanya dapat digunakan satu kali.
+          </p>
+        </div>
+
+        <p class="email-warning">
+          Jika Anda tidak merasa melakukan permintaan ini,
+          abaikan email ini. Password Anda tidak akan berubah.
+        </p>
+
+        <p>Salam,</p>
+        <strong>Tim SIPMA</strong>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/halaman/email-konfirmasi.js"></script>
+</body>
+</html>

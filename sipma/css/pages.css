@@ -1,0 +1,845 @@
+
+/* =====================================================================
+   pages.css — BAGIAN KHUSUS HALAMAN TERTENTU
+   Hanya berisi hal yang tidak dipakai ulang di banyak tempat:
+   login, donut, grafik garis, langkah proses, timeline,
+   area upload, pratinjau dokumen, profil, form tindak lanjut.
+   ===================================================================== */
+
+/* ---------- LOGIN ---------- */
+.login {
+  display: flex;
+  flex-direction: column;
+  min-height: 900px;
+  background: var(--surface);
+}
+
+.login__bar {
+  color: #fff;
+  background: var(--navy);
+}
+
+.login__bar .brand {
+  width: fit-content;
+}
+
+.login__main {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.login__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 496px);
+  padding: 32px;
+  background: var(--bg-page);
+  border-radius: 16px;
+}
+
+.login__logo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: #fff;
+  background: var(--navy);
+  border-radius: 10px;
+}
+
+.login__logo .icon {
+  width: 36px;
+  height: 36px;
+}
+
+.login__intro {
+  text-align: center;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.login__note {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Pilihan peran: radio button yang tampil sebagai tombol segmen */
+.role-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+.role-picker__input {
+  position: absolute;
+  opacity: 0;
+}
+
+.role-picker__label {
+  padding: 8px 12px;
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.role-picker__input:checked + .role-picker__label {
+  color: #fff;
+  background: var(--blue-primary);
+}
+
+.role-picker__input:focus-visible + .role-picker__label {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ---------- AUTENTIKASI: Lupa Password, Daftar, Reset ---------- */
+.login__card--lg {
+  width: min(100%, 528px);
+}
+
+.auth-link {
+  font-size: 12px;
+  font-weight: var(--fw-bold);
+  color: var(--blue-primary);
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.auth-link--end {
+  align-self: flex-end; /* rata kanan, tepat di bawah kolom password */
+}
+
+.auth-switch {
+  font-size: 12px;
+  text-align: center;
+}
+
+.login__back {
+  align-self: center;
+}
+
+/* Admin tidak punya Lupa Password / Daftar: disembunyikan saat radio Admin terpilih */
+.login:has(#peran-admin:checked) .auth-only {
+  display: none;
+}
+
+/* Tombol mata: tersembunyi = mata bergaris, terlihat = mata tanpa garis */
+.eye .eye__show {
+  display: none;
+}
+
+.eye[aria-pressed="true"] .eye__show {
+  display: block;
+}
+
+.eye[aria-pressed="true"] .eye__hide {
+  display: none;
+}
+
+/* ---------- DONUT (distribusi risiko) ---------- */
+.distribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.donut {
+  /* --s1 = akhir segmen Rendah, --s2 = akhir segmen Sedang (diisi di HTML) */
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 152px;
+  height: 152px;
+  background: conic-gradient(
+    var(--risk-low) 0 var(--s1),
+    var(--risk-mid) 0 var(--s2),
+    var(--risk-high) 0
+  );
+  border-radius: 50%;
+}
+
+.donut__hole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  line-height: 20.8px;
+  background: var(--surface);
+  border-radius: 50%;
+}
+
+.donut__total {
+  font-size: 24px;
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- GRAFIK GARIS (SVG) ---------- */
+.chart {
+  width: 100%;
+  height: auto;
+}
+
+.chart__grid { stroke: var(--line); stroke-width: 1; }
+.chart__axis-text { font-size: 11px; fill: var(--muted); }
+.chart__line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.chart__line--low { stroke: var(--risk-low); }
+.chart__line--mid { stroke: var(--risk-mid); }
+.chart__line--high { stroke: var(--risk-high); }
+.chart__point--low { fill: var(--risk-low); }
+.chart__point--mid { fill: var(--risk-mid); }
+.chart__point--high { fill: var(--risk-high); }
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+}
+
+.chart-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- LANGKAH PROSES (halaman verifikasi) ---------- */
+.step__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.step__num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  font-weight: var(--fw-bold);
+  color: var(--blue-primary);
+  background: #cfe0fb;
+  border-radius: 50%;
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  border: 0;
+}
+
+.check-grid__legend {
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- KOTAK RINGKASAN DI MODAL VERIFIKASI ---------- */
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.person__name {
+  font-weight: var(--fw-semibold);
+}
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mini-stat {
+  padding: 12px;
+  background: var(--surface-tint);
+  border-radius: 10px;
+}
+
+.mini-stat__label {
+  font-weight: var(--fw-bold);
+}
+
+.mini-stat__value {
+  font-size: 18px;
+  font-weight: var(--fw-bold);
+}
+
+.notice {
+  padding: 12px 16px;
+  background: var(--surface-tint);
+  border-radius: 10px;
+}
+
+.notice__title {
+  font-weight: var(--fw-bold);
+}
+
+/* ---------- PRATINJAU DOKUMEN KHS (modal admin) ---------- */
+.file-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface-tint);
+  border-radius: 10px;
+}
+
+.doc-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #f4f7fb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.doc-preview__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: var(--fw-semibold);
+}
+
+.doc-preview__page {
+  padding: 16px;
+  font-size: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.doc-preview__heading {
+  margin-bottom: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- UPLOAD KHS (mahasiswa) ---------- */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  text-align: center;
+  background: var(--surface-tint);
+  border: 2px dashed #9db8e6;
+  border-radius: 16px;
+}
+
+.dropzone .icon {
+  width: 40px;
+  height: 40px;
+  color: var(--blue-primary);
+}
+
+.dropzone__input {
+  position: absolute;
+  opacity: 0;
+}
+
+.dropzone__name {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- TIMELINE (riwayat catatan pembinaan) ---------- */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 24px;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 2px;
+  content: "";
+  background: var(--line);
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__item::before {
+  position: absolute;
+  top: 5.6px;
+  left: calc(24px * -1);
+  width: 15px;
+  height: 15px;
+  content: "";
+  background: var(--navy);
+  border-radius: 50%;
+}
+
+.timeline__date {
+  display: block;
+  font-weight: var(--fw-semibold);
+}
+
+/* ---------- PROFIL ---------- */
+.profile {
+  display: grid;
+  grid-template-columns: minmax(208px, 272px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.profile__photo {
+  align-items: center;
+  text-align: center;
+}
+
+/* ---------- FORM TINDAK LANJUT (dosen) ---------- */
+.followup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.schedule {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.schedule__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--blue-primary);
+  background: #cfe0fb;
+  border-radius: 10px;
+}
+
+.schedule__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: var(--fw-semibold);
+}
+
+.day-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 0;
+  border: 0;
+}
+
+.time-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---------- RESPONSIF KHUSUS HALAMAN ---------- */
+@media (width <= 900px) {
+  .profile,
+  .followup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-grid,
+  .check-grid,
+  .mini-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prob__row {
+    grid-template-columns: 16px 64px minmax(0, 1fr) 48px;
+    gap: 8px;
+  }
+
+  .info-list__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* Elemen yang didorong ke sisi kanan baris (badge status di samping nama) */
+.person__aside {
+  margin-left: auto;
+}
+
+/* ---------- KONTEN DAFTAR AKUN ---------- */
+
+.auth-register .login__card--register {
+  gap: 16px;
+  background: var(--bg-page);
+  border-radius: 16px;
+}
+
+.auth-register .auth-logo {
+  display: grid;
+  place-items: center;
+}
+
+/* LOGO DAFTAR AKUN */
+.auth-register .auth-logo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  color: #20343a;
+}
+
+.auth-register .auth-logo svg {
+  display: block;
+  width: 48px;
+  height: 48px;
+  fill: #20343a;
+  stroke: #20343a;
+  stroke-width: 1.2;
+}
+
+.auth-register .auth-heading {
+  text-align: center;
+}
+
+.auth-register .auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ---------- HALAMAN RESET PASSWORD ---------- */
+
+.reset-page {
+  min-height: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #eef5ff;
+}
+
+.reset-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.reset-card {
+  width: min(100%, 545px);
+  padding: 12px 38px 20px;
+  background: #eef5ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.reset-icon {
+  width: 48px;
+  height: 48px;
+  color: #222;
+}
+
+.reset-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.reset-heading {
+  text-align: center;
+}
+
+.reset-heading h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  color: #111;
+}
+
+.reset-heading p {
+  margin: 2px 0 12px;
+  font-size: 17px;
+  color: #111;
+}
+
+.reset-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reset-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reset-form .field__label {
+  font-size: 18px;
+  color: #111;
+}
+
+.reset-form .input {
+  width: 100%;
+  height: 38px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.reset-button {
+  margin-top: 28px;
+  border-radius: 20px;
+  background: #2861ed;
+  color: #fff;
+}
+
+.reset-back {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 9px 27px;
+  border-radius: 22px;
+  background: #c9c9ce;
+  color: #111;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reset-back:hover {
+  background: #b5b5bb;
+}
+
+@media (max-width: 600px) {
+  .reset-card {
+    padding: 20px;
+  }
+
+  .reset-heading p {
+    font-size: 14px;
+  }
+}
+
+/* ---------- POP-UP RESET PASSWORD ---------- */
+
+.reset-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 150px 16px 20px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.reset-overlay[hidden] {
+  display: none;
+}
+
+.reset-modal {
+  width: min(545px, 100%);
+  padding: 10px 38px 18px;
+  background: #eef5ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.reset-modal__icon {
+  width: 48px;
+  height: 48px;
+  color: #222;
+}
+
+.reset-modal__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.reset-modal__heading {
+  text-align: center;
+}
+
+.reset-modal__heading h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  color: #111;
+}
+
+.reset-modal__heading p {
+  margin: 2px 0 12px;
+  font-size: 17px;
+  color: #111;
+}
+
+.reset-modal__form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reset-modal__form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reset-modal__form .field__label {
+  font-size: 18px;
+  color: #111;
+}
+
+.reset-modal__form .input {
+  width: 100%;
+  height: 38px;
+  border: none;
+  border-radius: 18px;
+  background: white;
+  padding: 8px 14px;
+}
+
+.reset-modal__submit {
+  width: 100%;
+  height: 34px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 20px;
+  background: #2861ed;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reset-modal__back {
+  margin-top: 16px;
+  padding: 9px 27px;
+  border: none;
+  border-radius: 22px;
+  background: #c9c9ce;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .reset-overlay {
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .reset-modal {
+    padding: 20px;
+  }
+
+  .reset-modal__heading p {
+    font-size: 14px;
+  }
+}
+
+/* Mengatur panjang pencarian dan program studi */
+.toolbar {
+  display: flex;
+  width: 100%;
+  gap: 16px;
+  align-items: center;
+}
+
+.toolbar .search {
+  flex: 1;
+  min-width: 0;
+}
+
+.toolbar .search .input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.toolbar .select-wrap {
+  flex: 0 0 260px;
+  min-width: 0;
+}
+
+.toolbar .select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Tombol Lihat Mahasiswa Bimbingan */
+
+#tabel-bimbingan .link--tan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  background-color: #8B5E3C;
+  color: #000000;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+#tabel-bimbingan .link--tan:hover {
+  background-color: #70482D;
+  color: #000000;
+}
+
+/* Kolom password tanpa ikon kiri (halaman Daftar): sisakan ruang untuk tombol mata */
+.input-icon--end > .input {
+  padding-left: var(--space-3);
+  padding-right: 2.75rem;
+}
+
+/* Sembunyikan tombol mata bawaan Edge supaya tidak muncul dobel */
+input[type="password"]::-ms-reveal {
+  display: none;
+}

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rekapitulasi Risiko | SIPMA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+      <symbol id="i-alert-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v6M12 16.500v.5" />
+      </symbol>
+      <symbol id="i-alert-triangle" viewBox="0 0 24 24">
+        <path d="M12 3 2 20h20z" />
+        <path d="M12 10v5M12 18v.5" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2z" />
+        <path d="M12 6v14" />
+      </symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24">
+        <path d="m2 9 10-5 10 5-10 5z" />
+        <path d="M6 11.500V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500M22 9v6" />
+      </symbol>
+      <symbol id="i-clipboard-check" viewBox="0 0 24 24">
+        <rect x="5" y="4" width="14" height="17" rx="2" />
+        <path d="M9 4V3h6v1M9 13l2 2 4-4" />
+      </symbol>
+      <symbol id="i-clipboard-list" viewBox="0 0 24 24">
+        <rect x="5" y="4" width="14" height="17" rx="2" />
+        <path d="M9 4V3h6v1M9 11h6M9 15h6" />
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+      </symbol>
+      <symbol id="i-log-out" viewBox="0 0 24 24">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-plus-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v8M8 12h8" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+      </symbol>
+      <symbol id="i-user-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="10" r="3.5" />
+        <path d="M5.5 19c1.5-3 4-4 6.5-4s5 1 6.5 4" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6" />
+        <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.5.7 4 2.5 4 5.5" />
+      </symbol>
+    </svg>
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+    <div class="app" data-app>
+      <!-- ===== SIDEBAR: navigasi utama sesuai role ===== -->
+      <aside class="sidebar" id="sidebar" aria-label="Menu utama">
+        <a class="brand" href="beranda.html">
+          <span class="brand__logo">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cap" /></svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">SIPMA</span>
+            <span class="brand__sub">Sistem Informasi Pemantauan Akademik</span>
+          </span>
+        </a>
+        <nav class="sidebar__nav" aria-label="Navigasi Admin">
+          <ul class="sidebar__list">
+            <li>
+              <a class="sidebar__link" href="beranda.html">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home" /></svg>
+                <span>Beranda</span>
+              </a>
+            </li>
+            <li>
+              <a class="sidebar__link" href="kelola-pengguna.html">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user" /></svg>
+                <span>Kelola Pengguna</span>
+              </a>
+            </li>
+            <li>
+              <a class="sidebar__link" href="data-akademik.html">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book" /></svg>
+                <span>Data Akademik</span>
+              </a>
+            </li>
+            <li>
+              <a class="sidebar__link" href="verifikasi-klasifikasi.html">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-check" /></svg>
+                <span>Proses Klasifikasi dan Verifikasi Hasil</span>
+              </a>
+            </li>
+            <li>
+              <a class="sidebar__link sidebar__link--active" href="rekapitulasi-risiko.html" aria-current="page">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard-list" /></svg>
+                <span>Rekapitulasi Risiko</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <a class="sidebar__link sidebar__logout" href="../index.html">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-log-out" /></svg>
+          <span>Keluar</span>
+        </a>
+      </aside>
+      <div class="app__backdrop" data-sidebar-toggle></div>
+
+      <div class="app__main">
+        <!-- ===== TOPBAR: tombol menu + identitas pengguna ===== -->
+        <header class="topbar">
+          <button
+            class="topbar__toggle"
+            type="button"
+            data-sidebar-toggle
+            aria-controls="sidebar"
+            aria-expanded="true"
+            aria-label="Tampilkan atau sembunyikan menu"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu" /></svg>
+          </button>
+          <div class="topbar__user">
+            <span class="avatar">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user-circle" /></svg>
+            </span>
+            <p class="topbar__identity">
+              <span class="topbar__name">Admin</span>
+              <span class="topbar__role">Program Studi Informatika</span>
+            </p>
+          </div>
+        </header>
+
+        <!-- ===== KONTEN UTAMA HALAMAN ===== -->
+        <main class="content" id="konten">
+          <header class="page-header">
+            <h1 class="page-header__title">Rekapitulasi Risiko Mahasiswa</h1>
+            <p class="page-header__desc">Pantau ringkasan dan detail tingkat risiko seluruh mahasiswa</p>
+          </header>
+          <ul class="stats" aria-label="Ringkasan angka">
+            <li class="stat">
+              <div class="stat__head">
+                <span class="stat__label">Total Mahasiswa</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users" /></svg>
+              </div>
+              <p class="stat__value">100</p>
+            </li>
+            <li class="stat stat--low">
+              <div class="stat__head">
+                <span class="stat__label">Risiko Rendah</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus-circle" /></svg>
+              </div>
+              <p class="stat__value">25</p>
+              <span class="stat__sub">25%</span>
+            </li>
+            <li class="stat stat--mid">
+              <div class="stat__head">
+                <span class="stat__label">Risiko Sedang</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert-triangle" /></svg>
+              </div>
+              <p class="stat__value">25</p>
+              <span class="stat__sub">25%</span>
+            </li>
+            <li class="stat stat--high">
+              <div class="stat__head">
+                <span class="stat__label">Risiko Tinggi</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert-circle" /></svg>
+              </div>
+              <p class="stat__value">50</p>
+              <span class="stat__sub">50%</span>
+            </li>
+          </ul>
+          <div class="grid-2">
+            <section class="card" aria-labelledby="judul-tren">
+              <h2 class="card__title" id="judul-tren">Tren risiko per Angkatan</h2>
+
+
+              <figure>
+                <svg
+                  class="chart"
+                  viewBox="0 0 440 240"
+                  role="img"
+                  aria-label="Grafik tren jumlah mahasiswa berdasarkan tingkat risiko per angkatan 2023 sampai 2026. Rendah: 12, 18, 22, 25. Sedang: 20, 22, 24, 25. Tinggi: 68, 60, 54, 50"
+                >
+                  <!-- Garis horizontal grafik -->
+                  <line class="chart__grid" x1="40" x2="404" y1="204" y2="204" />
+                  <line class="chart__grid" x1="40" x2="404" y1="156" y2="156" />
+                  <line class="chart__grid" x1="40" x2="404" y1="108" y2="108" />
+                  <line class="chart__grid" x1="40" x2="404" y1="60" y2="60" />
+                  <line class="chart__grid" x1="40" x2="404" y1="12" y2="12" />
+
+                  <!-- Angka sumbu vertikal -->
+                  <text class="chart__axis-text" x="32" y="208" text-anchor="end">0</text>
+                  <text class="chart__axis-text" x="32" y="160" text-anchor="end">20</text>
+                  <text class="chart__axis-text" x="32" y="112" text-anchor="end">40</text>
+                  <text class="chart__axis-text" x="32" y="64" text-anchor="end">60</text>
+                  <text class="chart__axis-text" x="32" y="16" text-anchor="end">80</text>
+
+                  <!-- Label angkatan -->
+                  <text class="chart__axis-text" x="40" y="228" text-anchor="middle">2023</text>
+                  <text class="chart__axis-text" x="161.3" y="228" text-anchor="middle">2024</text>
+                  <text class="chart__axis-text" x="282.7" y="228" text-anchor="middle">2025</text>
+                  <text class="chart__axis-text" x="404" y="228" text-anchor="middle">2026</text>
+
+                  <!-- Risiko rendah -->
+                  <polyline
+                    class="chart__line chart__line--low"
+                    points="40,175.2 161.3,160.8 282.7,151.2 404,144"
+                  />
+                  <circle class="chart__point--low" cx="40" cy="175.2" r="4" />
+                  <circle class="chart__point--low" cx="161.3" cy="160.8" r="4" />
+                  <circle class="chart__point--low" cx="282.7" cy="151.2" r="4" />
+                  <circle class="chart__point--low" cx="404" cy="144" r="4" />
+
+                  <!-- Risiko sedang -->
+                  <polyline
+                    class="chart__line chart__line--mid"
+                    points="40,156 161.3,151.2 282.7,146.4 404,144"
+                  />
+                  <circle class="chart__point--mid" cx="40" cy="156" r="4" />
+                  <circle class="chart__point--mid" cx="161.3" cy="151.2" r="4" />
+                  <circle class="chart__point--mid" cx="282.7" cy="146.4" r="4" />
+                  <circle class="chart__point--mid" cx="404" cy="144" r="4" />
+
+                  <!-- Risiko tinggi -->
+                  <polyline
+                    class="chart__line chart__line--high"
+                    points="40,40.8 161.3,60 282.7,74.4 404,84"
+                  />
+                  <circle class="chart__point--high" cx="40" cy="40.8" r="4" />
+                  <circle class="chart__point--high" cx="161.3" cy="60" r="4" />
+                  <circle class="chart__point--high" cx="282.7" cy="74.4" r="4" />
+                  <circle class="chart__point--high" cx="404" cy="84" r="4" />
+                </svg>
+              </figure>
+
+            </section>
+            <section class="card" aria-labelledby="judul-rekap">
+             <h2 class="card__title" id="judul-rekap">Rekap risiko per angkatan (Informatika)</h2>
+              <div class="table-wrap">
+                <table class="table">
+                 <caption class="sr-only">Rekap risiko mahasiswa Informatika per angkatan</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Angkatan</th>
+                      <th scope="col" class="cell-center">Total</th>
+                      <th scope="col" class="cell-center">Rendah</th>
+                      <th scope="col" class="cell-center">Sedang</th>
+                      <th scope="col" class="cell-center">Tinggi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2023</td>
+                      <td class="cell-center">50</td>
+                      <td class="cell-center">12</td>
+                      <td class="cell-center">13</td>
+                      <td class="cell-center">25</td>
+                    </tr>
+                    <tr>
+                      <td>2024</td>
+                      <td class="cell-center">30</td>
+                      <td class="cell-center">8</td>
+                      <td class="cell-center">7</td>
+                      <td class="cell-center">15</td>
+                    </tr>
+                    <tr>
+                      <td>2025</td>
+                      <td class="cell-center">20</td>
+                      <td class="cell-center">5</td>
+                      <td class="cell-center">5</td>
+                      <td class="cell-center">10</td>
+                    </tr>
+                      <td>2026</td>
+                      <td class="cell-center">20</td>
+                      <td class="cell-center">5</td>
+                      <td class="cell-center">5</td>
+                      <td class="cell-center">10</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Total</strong></td>
+                      <td class="cell-center"><strong>100</strong></td>
+                      <td class="cell-center"><strong>25</strong></td>
+                      <td class="cell-center"><strong>25</strong></td>
+                      <td class="cell-center"><strong>50</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== MODAL / POP-UP ===== -->
+
+    <script src="../js/app.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/sesi.js"></script>
+<script src="../js/halaman/admin-rekap.js?v=2"></script>
+  </body>
+</html>

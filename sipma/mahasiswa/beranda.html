@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beranda Mahasiswa | SIPMA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+      <symbol id="i-bar-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M9 17v-6M14 17V8M19 17v-9" /></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24">
+        <path d="m2 9 10-5 10 5-10 5z" />
+        <path d="M6 11.500V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500M22 9v6" />
+      </symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24">
+        <path d="M6 3h8l5 5v13H6z" />
+        <path d="M14 3v5h5M9 13h6M9 17h6" />
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5z" />
+        <path d="m3 13 9 5 9-5" />
+      </symbol>
+      <symbol id="i-log-out" viewBox="0 0 24 24">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z" /></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24">
+        <path d="m17 3 4 4-4 4M3 11V9a2 2 0 0 1 2-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 0 1-2 2H3" />
+      </symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24">
+        <path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-trending-up" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+      </symbol>
+      <symbol id="i-user-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="10" r="3.5" />
+        <path d="M5.5 19c1.5-3 4-4 6.5-4s5 1 6.5 4" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6" />
+        <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.5.7 4 2.5 4 5.5" />
+      </symbol>
+    </svg>
+    <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+    <div class="app" data-app>
+      <!-- ===== SIDEBAR: navigasi utama sesuai role ===== -->
+      <aside class="sidebar" id="sidebar" aria-label="Menu utama">
+        <a class="brand" href="beranda.html">
+          <span class="brand__logo">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cap" /></svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">SIPMA</span>
+            <span class="brand__sub">Mahasiswa</span>
+          </span>
+        </a>
+        <nav class="sidebar__nav" aria-label="Navigasi Ahmad Rizky">
+          <ul class="sidebar__list">
+            <li>
+              <a class="sidebar__link sidebar__link--active" href="beranda.html" aria-current="page">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-home" /></svg>
+                <span>Beranda</span>
+              </a>
+            </li>
+            <li>
+              <a class="sidebar__link" href="data-akademik.html">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users" /></svg>
+                <span>Data Akademik</span>
+              </a>
+            </li>
+            <li>
+              <a class="sidebar__link" href="status-risiko.html">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bar-chart" /></svg>
+                <span>Status Risiko</span>
+              </a>
+            </li>
+            <li>
+              <a class="sidebar__link" href="tindak-lanjut.html">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message" /></svg>
+                <span>Tindak Lanjut</span>
+              </a>
+            </li>
+            <li>
+              <a class="sidebar__link" href="profil.html">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user" /></svg>
+                <span>Profil</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <a class="sidebar__link sidebar__logout" href="../index.html">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-log-out" /></svg>
+          <span>Keluar</span>
+        </a>
+      </aside>
+      <div class="app__backdrop" data-sidebar-toggle></div>
+
+      <div class="app__main">
+        <!-- ===== TOPBAR: tombol menu + identitas pengguna ===== -->
+        <header class="topbar">
+          <button
+            class="topbar__toggle"
+            type="button"
+            data-sidebar-toggle
+            aria-controls="sidebar"
+            aria-expanded="true"
+            aria-label="Tampilkan atau sembunyikan menu"
+          >
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu" /></svg>
+          </button>
+          <div class="topbar__user">
+            <span class="avatar">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user-circle" /></svg>
+            </span>
+            <p class="topbar__identity">
+              <span class="topbar__name">Ahmad Rizky</span>
+              <span class="topbar__role">NIM 231234567</span>
+            </p>
+          </div>
+        </header>
+
+        <!-- ===== KONTEN UTAMA HALAMAN ===== -->
+        <main class="content" id="konten">
+          <header class="page-header">
+            <h1 class="page-header__title">Selamat Datang, Ahmad Rizky</h1>
+            <p class="page-header__desc">Berikut ringkasan informasi akademik Anda</p>
+          </header>
+          <ul class="stats" aria-label="Ringkasan angka">
+            <li class="stat stat--low">
+              <div class="stat__head">
+                <span class="stat__label">IPK</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trending-up" /></svg>
+              </div>
+              <p class="stat__value">3.12</p>
+            </li>
+            <li class="stat">
+              <div class="stat__head">
+                <span class="stat__label">IPS Terakhir</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file-text" /></svg>
+              </div>
+              <p class="stat__value">3.50</p>
+            </li>
+            <li class="stat">
+              <div class="stat__head">
+                <span class="stat__label">SKS Lulus</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers" /></svg>
+              </div>
+              <p class="stat__value">96</p>
+            </li>
+            <li class="stat">
+              <div class="stat__head">
+                <span class="stat__label">Mata Kuliah Mengulang</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-repeat" /></svg>
+              </div>
+              <p class="stat__value">2</p>
+            </li>
+          </ul>
+          <div class="grid-2">
+            <section class="card" aria-labelledby="judul-status">
+              <h2 class="card__title" id="judul-status">Status Risiko Keterlambatan Studi</h2>
+
+              <div class="result">
+                <span class="result__icon">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield-check" /></svg>
+                </span>
+                <div class="result__body">
+                  <p class="result__title">
+                    Risiko Rendah
+                    <span class="badge badge--final">Final</span>
+                  </p>
+                  <p>Berdasarkan hasil klasifikasi data akademik pada semester terakhir</p>
+                </div>
+              </div>
+            </section>
+            <section class="card" aria-labelledby="judul-terbaru">
+              <h2 class="card__title" id="judul-terbaru">Tindak Lanjut Terbaru</h2>
+
+              <ul class="feed">
+                <li class="feed__item">
+                  <span class="feed__icon">
+                    <svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-user-circle" /></svg>
+                  </span>
+                  <div>
+                    <p class="feed__title">10 Mei 2026</p>
+
+                    <p class="feed__text">
+                      Pertahankan hasil akademik yang sudah baik dan tetap konsisten dalam perkuliahan
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== MODAL / POP-UP ===== -->
+
+    <script src="../js/app.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/sesi.js"></script>
+    <script src="../js/halaman/mhs-beranda.js"></script>
+  </body>
+</html>
