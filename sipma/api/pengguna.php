@@ -19,7 +19,7 @@ function users_daftar()
     wajib_peran(['admin']);
     [$halaman, $per, $offset] = param_halaman(10);
 
-    $where = [];
+    $where = ["peran <> 'admin'"];
     $param = [];
     $q = teks_query('q');
     if ($q !== '') {
@@ -109,6 +109,10 @@ function users_hapus()
     $id = id_query();
     if ($id === (int) $admin['id']) {
         galat(422, 'validation', 'Anda tidak dapat menghapus akun Anda sendiri.');
+    }
+
+    if (ambil_nilai('SELECT peran FROM pengguna WHERE id = ?', [$id]) === 'admin') {
+        galat(403, 'forbidden', 'Akun Admin tidak dapat dihapus.');
     }
     if (query('DELETE FROM pengguna WHERE id = ?', [$id])->rowCount() === 0) {
         galat(404, 'not_found', 'Pengguna tidak ditemukan.');
